@@ -56,6 +56,7 @@ CREATE TABLE order_items (
   product_id INT NOT NULL,
   quantity INT NOT NULL,
   price DECIMAL(10,2) NOT NULL,
+  status ENUM('pending','approved','rejected') DEFAULT 'pending',
   FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
